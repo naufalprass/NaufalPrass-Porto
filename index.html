@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio | Nama Anda</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --bg: #f7f2ec;
+      --panel: #fcfaf8;
+      --text: #161616;
+      --muted: #6f685f;
+      --accent: #b08a5b;
+      --border: rgba(22, 22, 22, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f8f3ed 0%, #efe7df 100%);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 10px 30px rgba(22, 22, 22, 0.03);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 18px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 0.92rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .menu-btn {
+      display: none;
+      font-size: 1.7rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 140px 20px 80px;
+    }
+
+    .hero-content {
+      width: 100%;
+      max-width: 760px;
+    }
+
+    .hero h1 {
+      color: var(--text);
+      font-size: clamp(2.6rem, 5vw, 4rem);
+      margin-bottom: 15px;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 28px;
+      font-size: 1rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 28px;
+      background: var(--text);
+      color: white;
+      text-decoration: none;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: 0.3s ease;
+      box-shadow: 0 12px 24px rgba(22, 22, 22, 0.12);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      background: var(--accent);
+    }
+
+    .profile-photo img {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 20px 45px rgba(22, 22, 22, 0.12);
+      margin: 24px auto;
+    }
+
+    section {
+      padding: 90px 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 48px;
+      font-size: clamp(1.7rem, 3vw, 2.2rem);
+      color: var(--text);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .section-title span {
+      color: var(--accent);
+    }
+
+    .about {
+      text-align: center;
+      color: var(--muted);
+      max-width: 760px;
+      margin: auto;
+      line-height: 1.9;
+      font-size: 1rem;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .skill-card {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 25px rgba(22, 22, 22, 0.04);
+      padding: 28px 24px;
+      border-radius: 22px;
+      text-align: center;
+      transition: 0.3s ease;
+      border: 1px solid var(--border);
+    }
+
+    .skill-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 32px rgba(22, 22, 22, 0.08);
+      border-color: rgba(176, 138, 91, 0.25);
+    }
+
+    .skill-card h3 {
+      color: var(--text);
+      margin-bottom: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 1rem;
+    }
+
+    .skill-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .skill-icon {
+      font-size: 2.6rem;
+      margin-bottom: 14px;
+      color: var(--accent);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .portfolio-item {
+      overflow: hidden;
+      border-radius: 22px;
+      background: var(--panel);
+      box-shadow: 0 14px 30px rgba(22, 22, 22, 0.06);
+      transition: 0.35s ease;
+      border: 1px solid var(--border);
+    }
+
+    .portfolio-item:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 36px rgba(22, 22, 22, 0.1);
+    }
+
+    .portfolio-item img {
+      width: 100%;
+      height: 270px;
+      object-fit: cover;
+      display: block;
+      cursor: pointer;
+      transition: 0.35s ease;
+    }
+
+    .portfolio-item:hover img {
+      transform: scale(1.03);
+    }
+
+    .portfolio-content {
+      padding: 20px;
+    }
+
+    .portfolio-content h3 {
+      margin-bottom: 8px;
+      color: var(--text);
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .portfolio-content p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 8, 8, 0.9);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.3s ease;
+      z-index: 9999;
+    }
+
+    .lightbox.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox img {
+      max-width: 90%;
+      max-height: 90vh;
+      border-radius: 14px;
+      animation: zoomIn 0.3s ease;
+    }
+
+    @keyframes zoomIn {
+      from {
+        transform: scale(0.9);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .contact {
+      text-align: center;
+    }
+
+    .contact-list {
+      max-width: 520px;
+      margin: 40px auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: rgba(255, 255, 255, 0.82);
+      padding: 20px 22px;
+      border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(22, 22, 22, 0.04);
+      text-align: left;
+      transition: 0.3s ease;
+      border: 1px solid var(--border);
+    }
+
+    .contact-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(22, 22, 22, 0.08);
+    }
+
+    .contact-icon {
+      font-size: 2rem;
+      color: var(--accent);
+      width: auto;
+    }
+
+    .contact-text h3 {
+      color: var(--text);
+      margin-bottom: 5px;
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .contact-text p {
+      color: var(--muted);
+      margin: 0;
+      text-align: left;
+    }
+
+    .contact-text a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: 0.3s ease;
+      display: inline-block;
+      padding: 4px 0;
+      border-radius: 5px;
+    }
+
+    .contact-text a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      padding: 36px 20px 40px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .footer-social {
+      margin: 14px 0 10px;
+    }
+
+    .footer-social a {
+      color: var(--text);
+      margin: 0 10px;
+      font-size: 1.1rem;
+      transition: 0.3s ease;
+    }
+
+    .footer-social a:hover {
+      color: var(--accent);
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.3rem;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 80px;
+        left: -100%;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.96);
+        flex-direction: column;
+        text-align: center;
+        padding: 25px 0;
+        transition: 0.4s ease;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-links.active {
+        left: 0;
+      }
+
+      .contact-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav class="navbar">
+    <div class="nav-container">
+
+      <a href="#" class="logo">Naufal Prass.</a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">Tentang</a></li>
+        <li><a href="#skills">Skill</a></li>
+        <li><a href="#portfolio">Portofolio</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+
+      <div class="menu-btn" id="menuBtn">
+        ☰
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero" id="home">
+
+    <div class="hero-content">
+
+      <h1>Naufal <span>Prass</span></h1>
+      <div class="profile-photo">
+        <img src="profil.jpeg" alt="Naufal Prass">
+      </div>
+      <p>
+        Photographer • Video Editor
+      </p>
+
+      <a href="#portfolio" class="btn">
+        Lihat Portofolio
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+
+  <section id="about">
+
+    <div class="container">
+
+      <h2 class="section-title">
+        Tentang <span>Saya</span>
+      </h2>
+
+      <div class="about">
+        <p>
+          Saya Naufal Rizki Prasetyo lulusan dari SMK NEGERI 10 MALANG tahun 2026 jurusan DESAIN KOMUNIKASI VISUAL.
+          Saya memiliki pengalaman prakerin di industri foto video wedding prewedding selama 8 bulan.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <section id="skills">
+
+    <div class="skills-grid">
+
+      <div class="skill-card">
+        <div class="skill-icon">📸</div>
+        <h3>Photography</h3>
+        <p>Event, Wedding Pre-Wedding dan Commercial Photography.</p>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">🎬</div>
+        <h3>Video Editing</h3>
+        <p>Cinematic Video, Reels, Short Content dan Company Profile.</p>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">
+          <img src="lightroom-png.png" alt="Adobe Lightroom" style="width:60px;">
+        </div>
+        <h3>Adobe Lightroom</h3>
+        <p>Mengolah foto dengan color grading profesional, retouching, dan koreksi warna foto.</p>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">
+          <img src="premiere-pro-png.png" alt="Adobe Premiere Pro" style="width:60px;">
+        </div>
+        <h3>Adobe Premiere Pro</h3>
+        <p>Mengedit video cinematic, wedding, reels, short content, serta pembuatan company profile.</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PORTFOLIO -->
+  <div class="lightbox" id="lightbox">
+    <img id="lightbox-img" src="" alt="">
+  </div>
+  <section id="portfolio">
+
+    <div class="container">
+
+      <h2 class="section-title">
+        My <span>Portfolio</span>
+      </h2>
+
+      <div class="portfolio-grid">
+
+        <!-- Ganti gambar sesuai file Anda -->
+
+        <div class="portfolio-item">
+          <img src="3.jpeg" alt="Project 1">
+          <div class="portfolio-content">
+            <h3>Whare's My Home - Film Project</h3>
+            <p>Sebuah project film yang dimana saya ikut serta menjadi 2nd editor.</p>
+          </div>
+        </div>
+
+        <div class="portfolio-item">
+          <img src="4.jpeg" alt="Project 2">
+          <div class="portfolio-content">
+            <h3>Berubah - Film Project</h3>
+            <p>Sebuah project film yang dimana saya ikut serta menjadi 2nd editor.</p>
+          </div>
+        </div>
+
+        <div class="portfolio-item">
+          <img src="5.jpeg" alt="Project 3">
+          <div class="portfolio-content">
+            <h3>Kita Dan harmoni </h3>
+            <p>Sebuah project video yang dimana sebagai konten media sosial dan media promosi online.</p>
+          </div>
+        </div>
+        <div class="portfolio-item">
+          <img src="6.jpeg" alt="Project 4">
+          <div class="portfolio-content">
+            <h3>Renjana Kelana</h3>
+            <p>Sebuah project video yang dimana sebagai konten media sosial dan media promosi online.</p>
+          </div>
+        </div>
+
+        <div class="portfolio-item">
+          <img src="7.jpeg" alt="Project 5">
+          <div class="portfolio-content">
+            <h3>Wong Kono Wong Kene</h3>
+            <p>Sebuah project sketsa pendek yang dimana sebagai tugas video dan media pembelajaran di videografi.</p>
+          </div>
+        </div>
+
+        <div class="portfolio-item">
+          <img src="8.jpeg" alt="Project 6">
+          <div class="portfolio-content">
+            <h3>Direct Photography</h3>
+            <p>Project foto yang saya ambil saat pembuatan video KITA DAN HARMONI sebagai konten media sosial dan
+              promosi online.</p>
+          </div>
+        </div>
+
+        <div class="portfolio-item">
+          <img src="9.jpeg" alt="Project 7">
+          <div class="portfolio-content">
+            <h3>Direct Photography</h3>
+            <p>Project foto yang saya ambil saat pembuatan video RENJANA KELANA sebagai konten media sosial dan promosi
+              online.</p>
+          </div>
+        </div>
+
+        <div class="portfolio-item">
+          <img src="10.jpeg" alt="Project 8">
+          <div class="portfolio-content">
+            <h3>Wedding Photography</h3>
+            <p>Foto yang saya ambil untuk menciptakan momen bahagia saat pernikahan.</p>
+          </div>
+        </div>
+
+        <div class="portfolio-item">
+          <img src="11.jpeg" alt="Project 9">
+          <div class="portfolio-content">
+            <h3>Sport Photography</h3>
+            <p>Foto yang saya ambil saat kegiatan berolah raga untuk menciptakan momen yang ciamik.</p>
+          </div>
+        </div>
+
+        <div class="portfolio-item">
+          <img src="12.jpeg" alt="Project 10">
+          <div class="portfolio-content">
+            <h3>Sport Photography</h3>
+            <p>Foto yang saya ambil saat kegiatan berolah raga untuk menciptakan momen yang ciamik.</p>
+          </div>
+        </div>
+
+        <div class="portfolio-item">
+          <img src="13.jpeg" alt="Project 11">
+          <div class="portfolio-content">
+            <h3>Documentation</h3>
+            <p>Foto yang saya ambil saat kegiatan berlangsung untuk memenuhi kebutuhan dokumentasi.</p>
+          </div>
+        </div>
+
+        <div class="portfolio-item">
+          <img src="14.jpeg" alt="Project 12">
+          <div class="portfolio-content">
+            <h3>Documentation</h3>
+            <p>Foto yang saya ambil saat kegiatan berlangsung untuk memenuhi kebutuhan dokumentasi.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="kontak">
+
+    <div class="container contact">
+
+      <h2 class="section-title">
+        Hubungi <span>Saya</span>
+      </h2>
+
+      <div class="contact-list">
+
+        <div class="contact-item">
+          <div class="contact-icon">
+            <i class="fa-solid fa-envelope"></i>
+          </div>
+
+          <div class="contact-text">
+            <h3>Email</h3>
+            <p><a href="mailto:naufalprass88@email.com">naufalprass88@email.com</a></p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">
+            <i class="fa-brands fa-instagram"></i>
+          </div>
+
+          <div class="contact-text">
+            <h3>Instagram</h3>
+            <p><a href="https://instagram.com/masprass.Photovisual" target="_blank">@masprass.Photovisual</a></p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <h3>Naufal Prass</h3>
+    <p>Photographer & Video Editor</p>
+
+    <div class="footer-social">
+      <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#"><i class="fa-solid fa-envelope"></i></a>
+    </div>
+
+    <p>© 2026 All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+    });
+  </script>
+
+  <script>
+    const portfolioImages = document.querySelectorAll('.portfolio-item img');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+
+    portfolioImages.forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightbox.classList.add('active');
+      });
+    });
+
+    lightbox.addEventListener('click', () => {
+      lightbox.classList.remove('active');
+    });
+  </script>
+</body>
+
+</html>
